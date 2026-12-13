@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asser Tamer – Developer Portfolio</title>
+<meta name="claude:search" content="Developer portfolio of Asser Tamer Sayed Mohamed in a code-editor style. Full-screen slides that scroll like a presentation, syntax-highlighted code panels, a cut-out portrait, skills terminal, a Cisco certificate and contact links. Dark and light themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Asser Tamer Sayed Mohamed – developer portfolio: skills, projects, certificate and contact links.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#04060a;--pan:#090d13;--line:#1a212b;--ink:#dfe6ee;--mute:#7d8794;--blue:#4c8fe0;--grn:#2ea043;--ora:#e8912d;--pur:#b88ee6;--yel:#d1a22f;--tea:#3fb59c;--red:#f0615a;--sb:#0b3a8f;
+box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="light"]{--bg:#f6f8fa;--pan:#fff;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0969da;--grn:#1a7f37;--ora:#bc4c00;--pur:#8250df;--yel:#9a6700;--tea:#0a7d6b;--red:#cf222e;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 45%),radial-gradient(circle at 90% 85%,color-mix(in srgb,var(--pur) 14%,transparent),transparent 45%),color-mix(in srgb,var(--bg) 93%,transparent);z-index:0;pointer-events:none}
+h1,h2,h3{margin:0;font-family:"Space Grotesk","JetBrains Mono",sans-serif;line-height:1.02}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--tea),var(--grn),var(--yel),var(--pur));z-index:30}
+.tabs{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:stretch;background:var(--pan);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .dots3{display:flex;gap:7px;align-items:center;padding:0 14px}
+.dots3 i{width:12px;height:12px;border-radius:50%;background:var(--red)}.dots3 i:nth-child(2){background:var(--yel)}.dots3 i:nth-child(3){background:var(--grn)}
+.tabs a{padding:12px 16px;font-size:14px;color:var(--mute);text-decoration:none;border-right:1px solid var(--line);border-top:2px solid transparent;white-space:nowrap}
+.tabs a.on{color:var(--ink);background:var(--bg);border-top-color:var(--blue)}
+#theme{margin-left:auto;border:0;background:none;color:var(--ink);font-size:18px;padding:0 16px;cursor:pointer}
+.status{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:18px;align-items:center;padding:5px 16px calc(5px + env(safe-area-inset-bottom,0px));background:var(--sb);color:#fff;font-size:13px}
+.status span:last-child{margin-left:auto}
+.slide{position:relative;z-index:1;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:92px max(20px,5vw) 70px;overflow:hidden}
+.in{width:100%;max-width:1080px;margin:0 auto}
+.r{opacity:0;transform:translateY(50px) scale(.97);filter:blur(8px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.slide.on .r{opacity:1;transform:none;filter:none}
+.slide.on .r:nth-child(2){transition-delay:.12s}.slide.on .r:nth-child(3){transition-delay:.24s}.slide.on .r:nth-child(4){transition-delay:.36s}
+.win{background:var(--pan);border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);overflow:hidden}
+.win>.hd{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.win>.hd i{width:10px;height:10px;border-radius:50%;background:var(--red)}.win>.hd i:nth-child(2){background:var(--yel)}.win>.hd i:nth-child(3){background:var(--grn)}.win>.hd b{margin-left:8px;font-weight:500}
+.code{counter-reset:l;padding:14px 0;font-size:clamp(13px,1.9vw,17px);overflow-x:auto}
+.ln{counter-increment:l;white-space:pre;padding:0 18px 0 0;opacity:0;transform:translateX(-14px);transition:.5s}
+.ln::before{content:counter(l);display:inline-block;width:42px;margin-right:16px;text-align:right;color:var(--mute);opacity:.6}
+.slide.on .ln{opacity:1;transform:none;transition-delay:calc(var(--i)*.11s + .3s)}
+.k{color:var(--red)}.s{color:var(--ora)}.p{color:var(--blue)}.c{color:var(--grn)}.f{color:var(--yel)}.n{color:var(--pur)}.t{color:var(--tea)}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--blue);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hi{color:var(--grn);margin:0 0 10px;font-size:16px}
+h1{font-size:clamp(44px,9vw,104px);font-weight:700;letter-spacing:-.04em}
+h1 small{display:block;font-size:.5em;color:var(--blue);letter-spacing:-.02em;margin-top:6px}
+.lead{color:var(--mute);margin:18px 0 22px;max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:var(--grn);color:#fff}.btn.s{border:1px solid var(--blue);color:var(--blue)}
+.face{position:relative;justify-self:center;width:100%;max-width:370px}
+.face::before{content:"";position:absolute;inset:-3px;border-radius:20px;background:conic-gradient(from 0deg,var(--blue),var(--tea),var(--grn),var(--yel),var(--pur),var(--blue));animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face .card{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(circle at 75% 15%,color-mix(in srgb,var(--tea) 70%,transparent),transparent 40%),linear-gradient(160deg,#072a66,#33248a 60%,#04060a);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.face .card::after{content:"</>";position:absolute;left:6%;top:6%;font:700 64px/1 "JetBrains Mono",monospace;color:rgba(255,255,255,.28)}
+.face img{position:relative;z-index:1;height:100%;width:auto;display:block}
+.chip{position:absolute;z-index:3;padding:7px 12px;border-radius:8px;background:var(--pan);border:1px solid var(--line);font-size:13px;animation:float 4s ease-in-out infinite}
+.chip.a{right:-10px;top:12%;color:var(--yel);animation-delay:-1s}.chip.b{left:-12px;bottom:22%;color:var(--grn);animation-delay:-2s}
+h2{font-size:clamp(32px,6vw,64px);font-weight:700;letter-spacing:-.03em;margin-bottom:26px}
+h2 em{font-style:normal;color:var(--mute);font-weight:500}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.txt p{margin:0 0 14px;font-size:17px;color:var(--mute);max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:18px}
+.chips li{padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);transition:transform .25s}
+.chips li:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.chips li:nth-child(1){color:var(--tea);border-color:var(--tea)}.chips li:nth-child(2){color:var(--blue);border-color:var(--blue)}.chips li:nth-child(3){color:var(--pur);border-color:var(--pur)}.chips li:nth-child(4){color:var(--yel);border-color:var(--yel)}
+.term{padding:18px 20px;font-size:clamp(13px,1.9vw,16px)}
+.term div{white-space:pre-wrap}
+.prompt{color:var(--grn)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.pc{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
+.pc:hover{transform:translateY(-6px);border-color:var(--blue)}
+.pc h3{font-size:22px}.pc p{margin:0;color:var(--mute);font-size:15px}
+.pc a{margin-top:auto;color:var(--blue);font-weight:700;text-decoration:none}
+.pc small{color:var(--grn)}
+.cert{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.cert button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;display:block;width:100%;box-shadow:0 0 0 1px var(--line),14px 14px 0 var(--sb);transition:transform .3s}
+.cert button:hover{transform:translate(-4px,-4px)}
+.cert img{display:block;width:100%;height:auto}
+.cert h3{font-size:30px;margin-bottom:12px}.cert p{margin:0 0 10px;color:var(--mute);font-size:15px}
+dialog{border:0;padding:0;background:none;max-width:min(96vw,1100px)}
+dialog::backdrop{background:rgba(1,4,9,.88)}
+dialog img{display:block;width:100%;border-radius:10px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.contact a{display:block;padding:22px;border-radius:12px;background:var(--pan);border:1px solid var(--line);text-decoration:none;transition:transform .3s,border-color .3s}
+.contact a:hover{transform:translateY(-6px)}
+.contact a:nth-child(1):hover{border-color:var(--grn)}.contact a:nth-child(2):hover{border-color:var(--blue)}.contact a:nth-child(3):hover{border-color:var(--pur)}
+.contact b{display:block;font:700 22px "Space Grotesk",sans-serif;margin-bottom:6px}
+.contact span{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.copy{color:var(--mute);font-size:14px;margin-top:30px}
+.boot{position:fixed;inset:0;z-index:60;background:#010409;color:#3fb950;display:flex;align-items:center;padding:8vw;font-size:clamp(14px,2.6vw,22px);animation:lift .9s cubic-bezier(.7,0,.2,1) 2.3s forwards}
+.boot div{opacity:0;animation:show .1s forwards;animation-delay:calc(var(--d)*.45s)}
+@keyframes show{to{opacity:1}}
+@keyframes lift{to{transform:translateY(-101%);visibility:hidden}}
+@media(max-width:780px){.hero,.two,.cert{grid-template-columns:1fr}.face{max-width:290px;order:-1}.status span:nth-child(2){display:none}.slide{padding-top:84px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r,.ln{opacity:1;transform:none;filter:none}.boot{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="boot" aria-hidden="true"><div style="--d:0">$ npm run portfolio</div><div style="--d:1">&gt; compiling slides... done</div><div style="--d:2">&gt; welcome, Asser <span class="cur"></span></div></div>
+<div id="bar"></div>
+<nav class="tabs" aria-label="Slides"><span class="dots3"><i></i><i></i><i></i></span><a href="#s1">home.tsx</a><a href="#s2">about.json</a><a href="#s3">skills.sh</a><a href="#s4">projects/</a><a href="#s5">cert.pdf</a><a href="#s6">contact.md</a><button id="theme" aria-label="Switch light or dark theme">🌓</button></nav>
+<div class="status"><span>⎇ main</span><span>✓ 0 errors</span><span id="cnt">Slide 1 / 6</span></div>
+
+<main>
+<section class="slide on" id="s1"><div class="in hero">
+<div>
+<p class="hi r">// hello, world</p>
+<h1 class="r">Asser Tamer<small>Sayed Mohamed</small></h1>
+<div class="win r"><div class="hd"><i></i><i></i><i></i><b>developer.ts</b></div>
+<div class="code">
+<div class="ln" style="--i:0"><span class="k">const</span> <span class="p">developer</span> = {</div>
+<div class="ln" style="--i:1">  <span class="p">name</span>: <span class="s">"Asser Tamer Sayed Mohamed"</span>,</div>
+<div class="ln" style="--i:2">  <span class="p">role</span>: <span class="s">"Aspiring Developer"</span>,</div>
+<div class="ln" style="--i:3">  <span class="p">github</span>: <span class="s">"assertamer24-glitch"</span>,</div>
+<div class="ln" style="--i:4">  <span class="p">stack</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"C++"</span>],</div>
+<div class="ln" style="--i:5">  <span class="p">status</span>: <span class="s">"learning &amp; building"</span><span class="cur"></span></div>
+<div class="ln" style="--i:6">};</div>
+</div></div>
+<div class="btns r"><a class="btn p" href="#s4">$ view projects</a><a class="btn s" href="mailto:assertamer24@gmail.com">$ send email</a></div>
+</div>
+<div class="face r"><span class="chip a">{ code }</span><span class="chip b">git push</span><div class="card"><img src="images/me.webp" alt="Portrait of Asser Tamer in a suit" width="580" height="950"></div></div>
+</div></section>
+
+<section class="slide" id="s2"><div class="in">
+<h2 class="r">about<em>.json</em></h2>
+<div class="two r">
+<div class="txt">
+<p>I’m Asser Tamer Sayed Mohamed. I know HTML, CSS and C++, and I’m building my path as a developer one project at a time.</p>
+<p>I completed the Cisco Networking Academy course Computer Hardware Basics through Innovation University, and I keep my work on GitHub.</p>
+</div>
+<div class="win"><div class="hd"><i></i><i></i><i></i><b>about.json</b></div>
+<div class="code">
+<div class="ln" style="--i:0">{</div>
+<div class="ln" style="--i:1">  <span class="p">"name"</span>: <span class="s">"Asser Tamer"</span>,</div>
+<div class="ln" style="--i:2">  <span class="p">"university"</span>: <span class="s">"Innovation University"</span>,</div>
+<div class="ln" style="--i:3">  <span class="p">"skills"</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"C++"</span>],</div>
+<div class="ln" style="--i:4">  <span class="p">"languages"</span>: [<span class="s">"Arabic"</span>, <span class="s">"English"</span>]</div>
+<div class="ln" style="--i:5">}</div>
+</div></div>
+</div>
+</div></section>
+
+<section class="slide" id="s3"><div class="in">
+<h2 class="r">skills<em>.sh</em></h2>
+<div class="two r">
+<div class="win"><div class="hd"><i></i><i></i><i></i><b>terminal</b></div>
+<div class="term">
+<div><span class="prompt">$</span> ls skills/</div>
+<div class="t">html</div>
+<div class="p">css</div>
+<div class="n">c++</div>
+<div><span class="prompt">$</span> echo "more loading..."<span class="cur"></span></div>
+</div></div>
+<div class="win"><div class="hd"><i></i><i></i><i></i><b>stack.config</b></div>
+<ul class="chips"><li>HTML</li><li>CSS</li><li>C++</li><li>Always learning</li></ul></div>
+</div>
+</div></section>
+
+<section class="slide" id="s4"><div class="in">
+<h2 class="r">projects<em>/</em></h2>
+<div class="projects r">
+<article class="pc"><small>// status: in progress</small><h3>First project</h3><p>My first projects are on the way. I’ll push them to GitHub as soon as they’re ready.</p><a href="https://github.com/assertamer24-glitch">git clone ➜</a></article>
+<article class="pc"><small>// status: open</small><h3>GitHub profile</h3><p>Follow my repositories and see what I’m building next.</p><a href="https://github.com/assertamer24-glitch">open github ➜</a></article>
+</div>
+</div></section>
+
+<section class="slide" id="s5"><div class="in">
+<h2 class="r">cert<em>.pdf</em></h2>
+<div class="cert r">
+<button type="button" id="open" aria-label="Open certificate full size"><img src="images/certificate.jpg" alt="Cisco Networking Academy certificate: Computer Hardware Basics, awarded to Asser Tamer Sayed Mohamed, 5 December 2026"></button>
+<div>
+<h3>Computer Hardware Basics</h3>
+<p>Cisco Networking Academy, offered through Innovation University.</p>
+<p>Completed on 5 December 2026. Instructor: Ahmed Salama.</p>
+<p><span class="c" style="color:var(--grn)">// tap the certificate to open it full size</span></p>
+</div>
+</div>
+<dialog id="dlg"><img id="big" alt="Certificate, full size"></dialog>
+</div></section>
+
+<section class="slide" id="s6"><div class="in">
+<h2 class="r">contact<em>.md</em></h2>
+<div class="contact r">
+<a href="mailto:assertamer24@gmail.com"><b>Email</b><span>assertamer24@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/asser-tamer-066999455" target="_blank" rel="noopener"><b>LinkedIn</b><span>asser-tamer-066999455</span></a>
+<a href="https://github.com/assertamer24-glitch" target="_blank" rel="noopener"><b>GitHub</b><span>assertamer24-glitch</span></a>
+</div>
+<p class="copy r">// © 2026 Asser Tamer Sayed Mohamed</p>
+</div></section>
+</main>
+
+<script>
+(function(){
+var R=document.documentElement,S=[].slice.call(document.querySelectorAll('.slide')),T=[].slice.call(document.querySelectorAll('.tabs a')),cnt=document.getElementById('cnt');
+try{var t=localStorage.getItem('theme');if(t)R.setAttribute('data-theme',t)}catch(e){}
+document.getElementById('theme').onclick=function(){var c=R.getAttribute('data-theme');var dark=c?c==='dark':true;var n=dark?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}};
+var d=document.getElementById('dlg'),big=document.getElementById('big');
+document.getElementById('open').onclick=function(){big.src=document.querySelector('#open img').src;d.showModal()};
+d.onclick=function(){d.close()};
+function act(s){var i=S.indexOf(s);T.forEach(function(x,j){x.classList.toggle('on',i===j)});cnt.textContent='Slide '+(i+1)+' / '+S.length}
+act(S[0]);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');if(e.intersectionRatio>.45)act(e.target)}})},{threshold:[.2,.5]});S.forEach(function(s){io.observe(s)})}else{S.forEach(function(s){s.classList.add('on')})}
+var bar=document.getElementById('bar'),tk=false;
+addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var m=R.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')';tk=false})},{passive:true});
+})();
+</script>
+</body>
+</html>
